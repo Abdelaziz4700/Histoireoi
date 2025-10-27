@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos 12 Fleurs d’Amour 💞</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      padding-top: 40px;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-weight: 400;
+      margin-bottom: 30px;
+    }
+
+    .countdown {
+      font-size: 1.5em;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 20px 40px;
+      border-radius: 15px;
+      margin-bottom: 40px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    .flowers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      max-width: 600px;
+    }
+
+    .flower {
+      font-size: 2.5em;
+      transition: transform 0.3s ease;
+    }
+
+    .flower.grow {
+      transform: scale(1.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>🌸 12 Fleurs pour 12 Mois d’Amour 🌸</h1>
+  <h2>Du jeudi 30 octobre 2025 au 3 octobre 2026</h2>
+
+  <div class="countdown" id="countdown">Chargement...</div>
+  <div class="flowers" id="flowers"></div>
+
+  <script>
+    // 📅 Dates de début et de fin
+    const startDate = new Date("2025-10-30T00:00:00");
+    const endDate = new Date("2026-10-03T00:00:00");
+    const totalMonths = 12;
+    const flowerIcons = ["🌷", "🌸", "🌹", "🌼", "🌺", "💐", "🌻", "🌾", "🌿", "🍀", "🌹", "💮"];
+
+    function updateCountdown() {
+      const now = new Date();
+      const countdownDiv = document.getElementById("countdown");
+      const flowersDiv = document.getElementById("flowers");
+
+      // ⏳ Avant le début (avant le 30 octobre 2025)
+      if (now < startDate) {
+        const daysBefore = Math.floor((startDate - now) / (1000 * 60 * 60 * 24));
+        countdownDiv.innerHTML = `💖 Le compte à rebours commencera dans ${daysBefore} jour(s) — le jeudi 30 octobre 2025 💖`;
+        flowersDiv.innerHTML = "";
+        return;
+      }
+
+      // 💍 Après la date finale
+      if (now >= endDate) {
+        countdownDiv.innerHTML = "💍 Le grand jour est arrivé ! Félicitations à vous deux 💖";
+        flowersDiv.innerHTML = flowerIcons.map(f => `<span class="flower">${f}</span>`).join('');
+        return;
+      }
+
+      // 🌸 Entre les deux dates : compte à rebours actif
+      const totalDuration = endDate - startDate;
+      const elapsed = now - startDate;
+      const monthsPassed = Math.floor((elapsed / totalDuration) * totalMonths);
+
+      // Temps restant
+      const timeLeft = endDate - now;
+      const monthsLeft = totalMonths - monthsPassed;
+      const daysLeft = Math.floor((timeLeft % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
+
+      countdownDiv.innerHTML = `${monthsLeft} mois et ${daysLeft} jours restants 🌹`;
+
+      // 🌷 Fleurs affichées (une par mois passé)
+      flowersDiv.innerHTML = "";
+      for (let i = 0; i < totalMonths; i++) {
+        const flower = document.createElement("span");
+        flower.className = "flower";
+        if (i < monthsPassed) flower.classList.add("grow");
+        flower.textContent = flowerIcons[i];
+        flowersDiv.appendChild(flower);
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
